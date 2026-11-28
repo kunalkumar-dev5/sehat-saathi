@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sehat Saathi: Find the Right Doctor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Sehat Saathi</h1>
+    <label class="langpick">Speaking language
+      <select id="lang">
+        <option value="en-IN" selected>English</option>
+        <option value="hi-IN">Hindi</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="stage" aria-live="polite">
+      <p id="assistant" class="say"></p>
+      <p id="heard" class="heard"></p>
+    </section>
+
+    <div class="micwrap">
+      <button id="mic" type="button" aria-label="Press to speak" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
+          <path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm6-4a1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.06A8 8 0 0 1 4 11a1 1 0 1 1 2 0 6 6 0 0 0 12 0Z"/>
+        </svg>
+      </button>
+      <p id="status" class="status">Press the large button to speak</p>
+    </div>
+
+    <form id="typed" class="typed" autocomplete="off">
+      <label for="typedInput">Or type your concern here</label>
+      <div class="typedrow">
+        <input id="typedInput" type="text" placeholder="For example: My grandmother has had a fever for three days">
+        <button type="submit">Send</button>
+      </div>
+    </form>
+
+    <section id="emergency" class="panel alert" hidden>
+      <h2>Get Help Immediately</h2>
+      <p id="emergencyWhy"></p>
+      <div id="emergencyCalls" class="calls"></div>
+      <button id="restartEm" type="button" class="plain">Start Over</button>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <p id="urgency" class="badge"></p>
+      <h2 id="specialist"></h2>
+      <p id="facility"></p>
+
+      <h3>Take With You</h3>
+      <ul id="carry"></ul>
+
+      <h3>Nearby Options</h3>
+      <ul id="places"></ul>
+      <p id="placesNote" class="small"></p>
+
+      <h3>Doctor Summary</h3>
+      <div id="slip" class="slip">
+        <div id="slipHi"></div>
+        <div id="slipEn"></div>
+      </div>
+      <div class="actions">
+        <button id="readSlip" type="button">Read Summary</button>
+        <button id="copySlip" type="button">Copy</button>
+        <button id="printSlip" type="button">Print</button>
+        <button id="restart" type="button" class="plain">Start Over</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>This is only guidance. It does not provide treatment or medicines and does not replace a doctor. In an emergency, call 108 or 112.</footer>
+
+  <script src="rules.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
